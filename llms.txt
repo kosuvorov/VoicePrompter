@@ -31,3 +31,7 @@ Key facts: whole-script voice tracking (skip ahead, ad-lib or backtrack and it f
 - [How teleprompters scroll](https://voiceprompter.app/blog/teleprompter-scrolling-methods.html): The five scrolling methods compared, from fixed speed to word tracking
 - [Turn an iPad into a teleprompter](https://voiceprompter.app/blog/turn-ipad-into-teleprompter.html): Three iPad prompter setups, from tripod to beam-splitter rig
 - [About](https://voiceprompter.app/about.html): Who builds VoicePrompter
+
+## Tools
+
+- [Sentence length checker](https://voiceprompter.app/tools/sentence-length-checker/): Free in-browser tool that highlights sentences over a character limit (blue over 135, red over 150) and counts characters, words, spaces and sentences
