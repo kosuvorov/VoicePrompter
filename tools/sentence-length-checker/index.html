@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentence Length Checker - Highlight Long Sentences | VoicePrompter</title>
+    <meta name="description"
+        content="Free sentence length checker. Paste your script and long sentences light up instantly: blue over 135 characters, red over 150. Counts characters, words, spaces and sentences.">
+    <link rel="canonical" href="https://voiceprompter.app/tools/sentence-length-checker/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://voiceprompter.app/tools/sentence-length-checker/">
+    <meta property="og:title" content="Sentence Length Checker - Highlight Long Sentences">
+    <meta property="og:description"
+        content="Paste your script and long sentences light up instantly. Counts characters, words, spaces and sentences. Free, runs in your browser.">
+    <meta property="og:image" content="https://voiceprompter.app/og-image.png">
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Google+Sans+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/google-sans:vf@latest/latin.css">
+
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('vp-slc-theme'); } catch (e) { }
+            if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+
+    <!-- Umami Analytics -->
+    <script defer src="https://reactive-analytics.up.railway.app/script.js"
+        data-website-id="eee38a2c-9b72-4937-9ee4-37827bae546c"></script>
+    <!-- Ansvisor AI-traffic tracking -->
+    <script src="https://ansvisor-api.konsu.dev/t.js" data-t="52654f870814a45e679ea63d95079b41" defer></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Sentence Length Checker",
+      "url": "https://voiceprompter.app/tools/sentence-length-checker/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Highlights sentences over a character limit (blue over 135, red over 150) and counts characters, words, spaces, sentences and paragraphs.",
+      "publisher": { "@id": "https://voiceprompter.app/#organization" }
+    }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0F0F0F;
+            --surface: #1A1A1A;
+            --surface-border: rgba(255, 255, 255, 0.08);
+            --text: #F2EBE3;
+            --text-light: #A39C93;
+            --accent: #F5EFEB;
+            --pop: #FFBB00;
+            --paper: #1A1A1A;
+            --ink: #E8E2DA;
+            --hl-y: rgba(64, 132, 255, 0.50);
+            --hl-r: rgba(240, 60, 60, 0.58);
+            --warn: #8AB8FF;
+            --over: #FF8A80;
+            --heading: #FFFFFF;
+            --body: #D0D0D0;
+            --link: #DAA000;
+            --hover-border: rgba(255, 255, 255, 0.25);
+            --track: #3A3A3A;
+            --placeholder: #6F6A64;
+            --selection: rgba(120, 160, 255, 0.35);
+            --toast-bg: #FFFFFF;
+            --toast-text: #111111;
+            color-scheme: dark;
+        }
+
+        :root[data-theme="light"] {
+            --bg: #F6F4F1;
+            --surface: #FFFFFF;
+            --surface-border: rgba(0, 0, 0, 0.10);
+            --text: #1F1D1A;
+            --text-light: #6B655E;
+            --accent: #000000;
+            --paper: #FFFFFF;
+            --ink: #1F1D1A;
+            --hl-y: rgba(66, 133, 244, 0.30);
+            --hl-r: rgba(234, 67, 53, 0.32);
+            --warn: #1A63D8;
+            --over: #D02E22;
+            --heading: #111111;
+            --body: #3A3631;
+            --link: #A87700;
+            --hover-border: rgba(0, 0, 0, 0.25);
+            --track: #D5D0CA;
+            --placeholder: #A09A93;
+            --selection: rgba(66, 133, 244, 0.25);
+            --toast-bg: #111111;
+            --toast-text: #FFFFFF;
+            color-scheme: light;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Google Sans', 'Google Sans Flex', 'Product Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 40px 20px 40px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--link);
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font: inherit;
+            font-size: 14px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--surface-border);
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--hover-border);
+        }
+
+        .theme-toggle svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .theme-toggle .icon-sun { display: none; }
+        :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+        :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--heading);
+            margin-bottom: 10px;
+        }
+
+        .lede {
+            color: var(--text-light);
+            font-size: 1.0625rem;
+            margin-bottom: 24px;
+        }
+
+        .lede mark {
+            padding: 0 4px;
+            border-radius: 3px;
+            color: var(--text);
+        }
+
+        .lede .y { background: var(--hl-y); }
+        .lede .r { background: var(--hl-r); }
+
+        /* ---------- Toolbar ---------- */
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--bg);
+            padding: 12px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 16px;
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .limits {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .limits label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .swatch {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .limits input {
+            width: 64px;
+            padding: 5px 8px;
+            border-radius: 8px;
+            border: 1px solid var(--surface-border);
+            background: var(--surface);
+            color: var(--text);
+            font: inherit;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-left: auto;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--surface-border);
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .btn:hover {
+            border-color: var(--hover-border);
+        }
+
+        .btn.primary {
+            background: var(--pop);
+            border-color: var(--pop);
+            color: #111;
+        }
+
+        .btn.primary:hover {
+            background: #FFC933;
+        }
+
+        .switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text);
+            cursor: pointer;
+            user-select: none;
+            margin-right: 6px;
+        }
+
+        .switch input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .switch .track {
+            position: relative;
+            width: 34px;
+            height: 20px;
+            border-radius: 999px;
+            background: var(--track);
+            transition: background 0.2s;
+            flex-shrink: 0;
+            box-shadow: inset 0 0 0 1px var(--surface-border);
+        }
+
+        .switch .track::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fff;
+            transition: transform 0.2s;
+        }
+
+        .switch input:checked + .track {
+            background: var(--pop);
+        }
+
+        .switch input:checked + .track::after {
+            transform: translateX(14px);
+        }
+
+        .switch input:focus-visible + .track {
+            outline: 2px solid var(--pop);
+            outline-offset: 2px;
+        }
+
+        .actions {
+            align-items: center;
+        }
+
+        .stats {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 18px;
+            font-size: 13.5px;
+            color: var(--text-light);
+        }
+
+        .stats b {
+            color: var(--text);
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stats .flag-y b { color: var(--warn); }
+        .stats .flag-r b { color: var(--over); }
+
+        .current {
+            width: 100%;
+            font-size: 13.5px;
+            color: var(--text-light);
+            min-height: 1.5em;
+        }
+
+        .current b {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .current .is-y { color: var(--warn); }
+        .current .is-r { color: var(--over); }
+        .current .is-ok { color: var(--text); }
+
+        /* ---------- The page ---------- */
+        .page {
+            margin-top: 20px;
+            background: var(--paper);
+            border-radius: 6px;
+            border: 1px solid var(--surface-border);
+            min-height: 70vh;
+            cursor: text;
+        }
+
+        /* Textarea and highlight layer share one grid cell; the layer sizes the
+           cell, so the page grows with the text and never scrolls inside. */
+        .editor {
+            display: grid;
+        }
+
+        .editor > * {
+            grid-area: 1 / 1;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 17px;
+            line-height: 1.75;
+            letter-spacing: 0;
+            padding: 56px 64px;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            word-break: normal;
+            tab-size: 4;
+            border: 0;
+            margin: 0;
+        }
+
+        .highlights {
+            color: transparent;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .highlights mark {
+            color: transparent;
+            border-radius: 3px;
+            /* No horizontal padding, so wrapping matches the textarea exactly. */
+        }
+
+        .highlights mark.y { background: var(--hl-y); }
+        .highlights mark.r { background: var(--hl-r); }
+
+        #text {
+            width: 100%;
+            min-height: 70vh;
+            resize: none;
+            overflow: hidden;
+            background: transparent;
+            color: var(--ink);
+            caret-color: var(--ink);
+            outline: none;
+        }
+
+        #text::placeholder {
+            color: var(--placeholder);
+        }
+
+        #text::selection {
+            background: var(--selection);
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--toast-bg);
+            color: var(--toast-text);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ---------- Explainer ---------- */
+        .about {
+            max-width: 720px;
+            margin: 56px auto 0;
+            color: var(--body);
+            font-size: 1rem;
+        }
+
+        .about h2 {
+            color: var(--heading);
+            font-size: 1.5rem;
+            margin: 32px 0 12px;
+        }
+
+        .about p {
+            margin-bottom: 16px;
+        }
+
+        .about a {
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        .about a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 1.75rem; }
+            .editor > * { padding: 28px 22px; font-size: 16px; }
+            .actions { margin-left: 0; }
+            /* Too tall to pin on a phone: it would cover the text. */
+            .toolbar { position: static; }
+        }
+
+        /* -------------------------- Footer -------------------------- */
+        .footer {
+            border-top: 1px solid var(--surface-border);
+            padding: 52px 24px 28px;
+            background: var(--bg);
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            column-gap: 48px;
+            row-gap: 28px;
+            margin-bottom: 36px;
+        }
+
+        .footer-col h4 {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: var(--text-light);
+            text-decoration: none;
+            margin-bottom: 8px;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .footer-more {
+            margin-top: 2px;
+        }
+
+        .footer-more summary {
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text);
+            padding: 2px 0;
+        }
+
+        .footer-more summary::marker {
+            color: var(--text-light);
+        }
+
+        .footer-more-links {
+            padding-left: 12px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 18px;
+            border-top: 1px solid var(--surface-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .footer-bottom p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .footer-social {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-social a {
+            color: var(--text-light);
+            transition: color 0.2s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1px solid var(--surface-border);
+        }
+
+        .footer-social a:hover {
+            color: var(--accent);
+            border-color: var(--pop);
+            transform: translateY(-2px);
+        }
+
+        .footer-social svg {
+            width: 18px;
+            height: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="topbar">
+        <a href="/" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+            VoicePrompter
+        </a>
+            <button class="theme-toggle" id="theme" type="button" data-umami-event="slc-theme-toggle" aria-label="Switch between light and dark mode">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <span id="theme-label">Light mode</span>
+            </button>
+        </div>
+
+        <h1>Sentence Length Checker</h1>
+        <p class="lede">Type or paste your text. Long sentences light up as you type:
+            <mark class="y">blue</mark> over 135 characters, <mark class="r">red</mark> over 150.</p>
+
+        <div class="toolbar">
+            <div class="limits">
+                <label title="Highlight in blue when a sentence has more characters than this">
+                    <span class="swatch" style="background: var(--hl-y)"></span> Over
+                    <input id="limit-y" type="number" min="1" max="9999" value="135" inputmode="numeric">
+                </label>
+                <label title="Highlight in red when a sentence has more characters than this">
+                    <span class="swatch" style="background: var(--hl-r)"></span> Over
+                    <input id="limit-r" type="number" min="1" max="9999" value="150" inputmode="numeric">
+                </label>
+            </div>
+            <div class="actions">
+                <label class="switch" data-umami-event="slc-split-sentences" title="Put every sentence on its own line. Turn off to undo.">
+                    <input type="checkbox" id="split">
+                    <span class="track"></span> One sentence per line
+                </label>
+                <button class="btn primary" id="copy" type="button" data-umami-event="slc-copy">Copy text</button>
+                <button class="btn" id="clear" type="button" data-umami-event="slc-clear">Clear</button>
+            </div>
+            <div class="stats" id="stats" aria-live="polite"></div>
+            <div class="current" id="current"></div>
+        </div>
+
+        <div class="page" id="page">
+            <div class="editor">
+                <div class="highlights" id="highlights" aria-hidden="true"></div>
+                <textarea id="text" spellcheck="true" aria-label="Your text"
+                    placeholder="Start typing or paste your script here…"></textarea>
+            </div>
+        </div>
+
+        <section class="about">
+            <h2>Why sentence length matters</h2>
+            <p>Long sentences are hard to read out loud. On a teleprompter you run out of breath halfway through, lose your place, or start to sound like you're reading. Keeping most sentences short makes a script easier to deliver and easier to follow.</p>
+            <p>Character limits are also common for subtitles, captions, voice-over scripts and text-to-speech. Change the two limits above to whatever your project needs. The tool counts every character in a sentence, spaces and punctuation included.</p>
+            <h2>How it works</h2>
+            <p>Everything runs in your browser. Your text is never uploaded, and it's kept on this device so it's still here when you come back. "One sentence per line" puts every sentence on its own line, which is a quick way to spot rhythm problems. Turn it off to get your original layout back.</p>
+            <p>When your script is ready, read it with <a href="/">VoicePrompter</a>, a teleprompter that scrolls as you speak.</p>
+        </section>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Product</h4>
+                <a href="/web">Web App</a>
+                <a href="/android">Android App</a>
+                <a href="/mac">Mac App</a>
+            <a href="/ios">iPhone App</a>
+            <a href="/ipad">iPad App</a>
+                </div>
+            <div class="footer-col">
+                <h4>Integrations</h4>
+                <a href="/mac/google-meet/">Google Meet</a>
+                <a href="/mac/zoom/">Zoom Meetings</a>
+                <a href="/mac/microsoft-teams/">Microsoft Teams</a>
+                <a href="/mac/loom/">Loom Recordings</a>
+                <a href="/mac/riverside/">Riverside Podcasts</a>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <a href="/blog/">Blog</a>
+                <a href="/blog/top-10-teleprompter-software.html">Best Teleprompter Apps</a>
+                <a href="/blog/teleprompter-without-subscription.html">No-Subscription Options</a>
+                <a href="/blog/best-teleprompter-for-video-calls.html">Video Call Guide</a>
+                <a href="/tools/sentence-length-checker/">Sentence Length Checker</a>
+                <details class="footer-more">
+                    <summary>More guides</summary>
+                    <div class="footer-more-links">
+                        <a href="/blog/teleprompter-for-youtube-videos.html">Teleprompter for YouTube</a>
+                        <a href="/blog/teleprompter-for-tiktok-and-reels.html">TikTok and Reels Guide</a>
+                        <a href="/blog/how-to-record-webinars-and-podcasts.html">Webinar and Podcast Guide</a>
+                    </div>
+                </details>
+            </div>
+            <div class="footer-col">
+                <h4>Help</h4>
+                <a href="https://www.youtube.com/@kosuvorov" target="_blank" rel="noopener">YouTube</a>
+                <a href="mailto:konstantin@voiceprompter.app">Contact</a>
+                <a href="/terms">Terms of Service</a>
+                <a href="/privacy">Privacy Policy</a>
+            </div>
+            <div class="footer-col">
+                <h4>Project</h4>
+                <a href="/changelog.html">Changelog</a>
+                <a href="https://github.com/kosuvorov/VoicePrompter" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://buymeacoffee.com/kosuvorov" target="_blank" rel="noopener">Buy me a coffee ☕</a>
+                <a href="https://github.com/kosuvorov/VoicePrompter" target="_blank" rel="noopener">Give a star on GitHub ⭐</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Made by <a href="/about.html" style="color:var(--text-light);text-decoration:underline;text-underline-offset:2px;">Konstantin Suvorov</a> · © 2026 VoicePrompter</p>
+            <div class="footer-social">
+                <a href="https://www.instagram.com/voiceprompter" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="https://www.tiktok.com/@voiceprompter" target="_blank" rel="noopener" aria-label="TikTok">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.75a8.18 8.18 0 0 0 4.76 1.52V6.84a4.83 4.83 0 0 1-1-.15z"/></svg>
+                </a>
+                <a href="https://www.youtube.com/@kosuvorov" target="_blank" rel="noopener" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        var text = document.getElementById('text');
+        var layer = document.getElementById('highlights');
+        var statsEl = document.getElementById('stats');
+        var currentEl = document.getElementById('current');
+        var limitY = document.getElementById('limit-y');
+        var limitR = document.getElementById('limit-r');
+        var STORE = 'vp-sentence-checker';
+
+        var sentenceSeg = window.Intl && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'sentence' }) : null;
+        var wordSeg = window.Intl && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'word' }) : null;
+
+        // Character count in user-visible terms (emoji and accented letters count once).
+        function charLen(s) {
+            return Array.from(s).length;
+        }
+
+        // Returns [{start, end, len}] for every sentence, trimmed of surrounding whitespace.
+        function sentences(value) {
+            var out = [];
+            var raw = [];
+            if (sentenceSeg) {
+                for (var seg of sentenceSeg.segment(value)) raw.push([seg.index, seg.index + seg.segment.length]);
+            } else {
+                var re = /[^.!?…\n]*(?:[.!?…]+["'”’)\]]*|\n|$)/g, m;
+                while ((m = re.exec(value)) && m[0].length) raw.push([m.index, m.index + m[0].length]);
+            }
+            raw.forEach(function (r) {
+                // A sentence never spans a line break: split on newlines too.
+                var chunk = value.slice(r[0], r[1]);
+                var offset = r[0];
+                chunk.split('\n').forEach(function (line) {
+                    var lead = line.length - line.replace(/^\s+/, '').length;
+                    var body = line.trim();
+                    if (body) {
+                        var start = offset + lead;
+                        out.push({ start: start, end: start + body.length, len: charLen(body) });
+                    }
+                    offset += line.length + 1;
+                });
+            });
+            return out;
+        }
+
+        function countWords(value) {
+            if (wordSeg) {
+                var n = 0;
+                for (var seg of wordSeg.segment(value)) if (seg.isWordLike) n++;
+                return n;
+            }
+            var m = value.match(/\S+/g);
+            return m ? m.length : 0;
+        }
+
+        function escapeHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function limits() {
+            var y = parseInt(limitY.value, 10) || 135;
+            var r = parseInt(limitR.value, 10) || 150;
+            return { y: y, r: r };
+        }
+
+        function level(len, lim) {
+            if (len > lim.r) return 'r';
+            if (len > lim.y) return 'y';
+            return '';
+        }
+
+        var list = [];
+
+        function render() {
+            var value = text.value;
+            var lim = limits();
+            list = sentences(value);
+
+            var html = '';
+            var pos = 0;
+            var yCount = 0, rCount = 0;
+            list.forEach(function (s) {
+                var lv = level(s.len, lim);
+                if (!lv) return;
+                if (lv === 'y') yCount++; else rCount++;
+                html += escapeHtml(value.slice(pos, s.start));
+                html += '<mark class="' + lv + '">' + escapeHtml(value.slice(s.start, s.end)) + '</mark>';
+                pos = s.end;
+            });
+            html += escapeHtml(value.slice(pos));
+            // A trailing newline needs a character after it to take up a line.
+            layer.innerHTML = html + '​';
+
+            var chars = charLen(value);
+            var noSpaces = charLen(value.replace(/\s/g, ''));
+            var spaces = (value.match(/[^\S\r\n]/g) || []).length;
+            var words = countWords(value);
+            var paragraphs = value.split(/\n\s*\n/).filter(function (p) { return p.trim(); }).length;
+            var seconds = Math.round(words / 150 * 60);
+            var time = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+            var fmt = function (n) { return n.toLocaleString(); };
+
+            statsEl.innerHTML =
+                '<span><b>' + fmt(chars) + '</b> characters</span>' +
+                '<span><b>' + fmt(noSpaces) + '</b> without spaces</span>' +
+                '<span><b>' + fmt(words) + '</b> words</span>' +
+                '<span><b>' + fmt(spaces) + '</b> spaces</span>' +
+                '<span><b>' + fmt(list.length) + '</b> sentences</span>' +
+                '<span><b>' + fmt(paragraphs) + '</b> paragraphs</span>' +
+                '<span class="flag-y"><b>' + fmt(yCount) + '</b> over ' + lim.y + '</span>' +
+                '<span class="flag-r"><b>' + fmt(rCount) + '</b> over ' + lim.r + '</span>' +
+                '<span title="At 150 words per minute"><b>' + time + '</b> to read aloud</span>';
+
+            showCurrent();
+            save();
+        }
+
+        function showCurrent() {
+            var caret = text.selectionStart;
+            var lim = limits();
+            var hit = null;
+            for (var i = 0; i < list.length; i++) {
+                if (caret >= list[i].start && caret <= list[i].end) { hit = list[i]; break; }
+            }
+            if (!hit || document.activeElement !== text) {
+                currentEl.textContent = '';
+                return;
+            }
+            var lv = level(hit.len, lim);
+            var cls = lv === 'r' ? 'is-r' : lv === 'y' ? 'is-y' : 'is-ok';
+            var cap = lv === 'r' ? lim.r : lim.y;
+            var note = lv ? ' (' + (hit.len - cap) + ' over ' + cap + ')' : '';
+            currentEl.innerHTML = 'This sentence: <b class="' + cls + '">' + hit.len + ' characters</b>' + note;
+        }
+
+        var saveTimer;
+        function save() {
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(function () {
+                try {
+                    localStorage.setItem(STORE, JSON.stringify({ text: text.value, y: limitY.value, r: limitR.value, split: splitState }));
+                } catch (e) { }
+            }, 300);
+        }
+
+        // Replace the whole text in a way that keeps native undo when the browser allows it.
+        function replaceAll(next, caretAtEnd) {
+            text.focus();
+            text.select();
+            var ok = false;
+            try { ok = document.execCommand('insertText', false, next); } catch (e) { }
+            if (!ok || text.value !== next) text.value = next;
+            var caret = caretAtEnd ? next.length : 0;
+            text.setSelectionRange(caret, caret);
+            render();
+        }
+
+        var themeBtn = document.getElementById('theme');
+        var themeLabel = document.getElementById('theme-label');
+        function syncThemeLabel() {
+            var light = document.documentElement.getAttribute('data-theme') === 'light';
+            themeLabel.textContent = light ? 'Dark mode' : 'Light mode';
+        }
+        themeBtn.addEventListener('click', function () {
+            var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('vp-slc-theme', next); } catch (e) { }
+            syncThemeLabel();
+        });
+        syncThemeLabel();
+
+        var splitToggle = document.getElementById('split');
+        // Text before splitting, and the split result, so turning the option off restores the original.
+        var splitState = null;
+
+        function splitText(value) {
+            return value.split(/\n\s*\n/).map(function (p) {
+                return sentences(p).map(function (s) { return p.slice(s.start, s.end); }).join('\n');
+            }).filter(Boolean).join('\n\n');
+        }
+
+        function setSplit(on) {
+            var value = text.value;
+            if (on) {
+                var next = splitText(value);
+                splitState = { before: value, after: next };
+                if (next !== value) replaceAll(next);
+            } else {
+                if (splitState && value === splitState.after) {
+                    // Nothing edited since splitting: bring back the exact original.
+                    replaceAll(splitState.before);
+                } else {
+                    // Edited since: join sentence lines back, keep blank-line paragraph breaks.
+                    replaceAll(value.split(/\n\s*\n/).map(function (p) {
+                        return p.split('\n').map(function (l) { return l.trim(); }).filter(Boolean).join(' ');
+                    }).filter(Boolean).join('\n\n'));
+                }
+                splitState = null;
+            }
+            save();
+        }
+
+        var toastTimer;
+        function toast(msg) {
+            var el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1600);
+        }
+
+        text.addEventListener('input', render);
+        ['keyup', 'click', 'focus', 'blur', 'select'].forEach(function (ev) { text.addEventListener(ev, showCurrent); });
+        document.addEventListener('selectionchange', function () { if (document.activeElement === text) showCurrent(); });
+        limitY.addEventListener('input', render);
+        limitR.addEventListener('input', render);
+
+        // While the option is on, pasted text is split too.
+        text.addEventListener('paste', function () {
+            if (!splitToggle.checked) return;
+            setTimeout(function () {
+                var value = text.value, next = splitText(value);
+                if (next === value) return;
+                splitState = { before: value, after: next };
+                replaceAll(next, true);
+            });
+        });
+        splitToggle.addEventListener('change', function () { setSplit(splitToggle.checked); });
+        document.getElementById('copy').addEventListener('click', function () {
+            if (!text.value) return;
+            navigator.clipboard.writeText(text.value).then(function () { toast('Copied'); }, function () {
+                text.select(); document.execCommand('copy'); toast('Copied');
+            });
+        });
+        document.getElementById('clear').addEventListener('click', function () {
+            if (text.value && !confirm('Clear all text?')) return;
+            replaceAll('');
+            splitState = null;
+            splitToggle.checked = false;
+        });
+        document.getElementById('page').addEventListener('mousedown', function (e) {
+            if (e.target === this) { e.preventDefault(); text.focus(); }
+        });
+
+        try {
+            var saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+            if (saved) {
+                text.value = saved.text || '';
+                if (saved.y) limitY.value = saved.y;
+                if (saved.r) limitR.value = saved.r;
+                if (saved.split) { splitState = saved.split; splitToggle.checked = true; }
+            }
+        } catch (e) { }
+        render();
+    })();
+    </script>
+</body>
+
+</html>

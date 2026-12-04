@@ -30,7 +30,7 @@ export default defineConfig({
         VitePWA({
             registerType: 'autoUpdate',
             workbox: {
-                navigateFallbackDenylist: [/^\/mac/, /^\/ios/, /^\/ipad/, /^\/android/, /^\/web/, /^\/about/, /^\/blog/, /^\/changelog/, /^\/support/]
+                navigateFallbackDenylist: [/^\/mac/, /^\/ios/, /^\/ipad/, /^\/android/, /^\/web/, /^\/about/, /^\/blog/, /^\/changelog/, /^\/support/, /^\/tools/]
             },
             includeAssets: ['favicon.ico', 'apple-touch-icon.png'],
             manifest: {
@@ -73,6 +73,7 @@ export default defineConfig({
                 ipad: 'ipad/index.html',
                 android: 'android/index.html',
                 web: 'web/index.html',
+                sentence_length_checker: 'tools/sentence-length-checker/index.html',
                 ...blogInputs,
                 ...useCaseInputs
             }

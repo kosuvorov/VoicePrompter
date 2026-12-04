@@ -460,6 +460,11 @@ const sitemapEntries = [
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>`,
+    `  <url>
+    <loc>https://voiceprompter.app/tools/sentence-length-checker/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>`,
     ...useCases
         .filter(useCase => !useCase.isRootMac)
         .map(useCase => `  <url>
