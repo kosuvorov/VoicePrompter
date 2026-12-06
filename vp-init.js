@@ -1,13 +1,17 @@
 /*
  * Umami analytics loader.
  *
- * Usage: <script defer src="/umami.js" data-website-id="..."></script>
+ * Usage: <script defer src="/vp-init.js" data-website-id="..."></script>
  *
  * While we move from the old Umami server to our own, every page reports to
  * both. Each tracker sends its own pageviews and data-umami-event clicks, but
  * only the first one to load can own window.umami, so custom events from
  * umami.track() would reach just one server. This file loads both trackers,
  * keeps a handle to each, and makes window.umami send to all of them.
+ *
+ * Named vp-init.js on purpose: ad blockers (EasyPrivacy, AdGuard) block any
+ * file called umami.js, so keep the words umami, analytics and stats out of
+ * this file's name.
  *
  * To finish the move, delete the old server from TRACKERS.
  */
