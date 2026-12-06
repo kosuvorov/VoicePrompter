@@ -85,7 +85,7 @@ export const articles: SupportArticle[] = [
       "iPadOS",
       "macOS"
     ],
-    "answer": "<p>Voice scrolling follows the words it recognizes, so the first thing to check is how clearly your device can hear you.</p><ul><li>Try reading with the device closer to you. If it keeps up, distance is likely part of the problem.</li><li>Reduce background noise. Strong accents can also make recognition take longer.</li><li>Enable <strong>Show recognized words</strong> to see what the app is hearing.</li><li>For recording at a distance, use an external microphone connected through your device’s port. A wireless mic with its receiver plugged into the port works differently from a Bluetooth-only mic.</li></ul><p>A fixed scrolling-speed control will not make speech recognition faster.</p>",
+    "answer": "<p>Voice scrolling follows the words it recognizes, so the first thing to check is how clearly your device can hear you.</p><ul><li>Try reading with the device closer to you. If it keeps up, distance is likely part of the problem.</li><li>Reduce background noise. Strong accents can also make recognition take longer.</li><li>Enable <strong>Show recognized words</strong> to see what the app is hearing.</li><li>For recording at a distance, use an external microphone closer to you: a wired mic, a wireless mic with its receiver plugged into your device, or a Bluetooth mic.</li></ul><p>A fixed scrolling-speed control will not make speech recognition faster.</p>",
     "searchPhrases": ["voice scrolling can't keep up", "scrolling falls behind", "doesn't follow my reading speed", "speech recognition is too slow"],
     "keywords": "lag delay speed faster accent noise distance slow",
     "videoUrl": null
@@ -100,7 +100,7 @@ export const articles: SupportArticle[] = [
       "iPadOS",
       "macOS"
     ],
-    "answer": "<p>Yes. Use a wired microphone or a wireless microphone with its <strong>receiver connected through your device’s port</strong>, using a compatible adapter if needed.</p><p><strong>On iOS and Android, use a port-connected mic, not a Bluetooth-only connection.</strong> Bluetooth microphones are not supported for this VoicePrompter recording and voice-scrolling setup because of platform audio restrictions.</p><p>Before a full recording, make a short test to check that the intended microphone is being used. On Mac, also check your selected audio input.</p>",
+    "answer": "<p>Yes. VoicePrompter works with <strong>wired microphones</strong>, <strong>wireless microphones</strong> with their receiver connected to your device (using a compatible adapter if needed), and <strong>Bluetooth microphones</strong>, including AirPods, on iPhone, iPad, Mac and Android.</p><p>Before a full recording, make a short test to check that the intended microphone is being used. On Mac, also check your selected audio input.</p>",
     "searchPhrases": ["bluetooth mic not working", "can I use AirPods", "connect a wireless microphone"],
     "keywords": "bluetooth usb usb-c lightning wireless rode dji receiver headset airpods audio input",
     "videoUrl": null
@@ -168,6 +168,18 @@ export const articles: SupportArticle[] = [
     "answer": "<p>On some Android phones, the camera takes over the microphone when recording starts, so VoicePrompter stops hearing you. The latest version has an optional accessibility setting that can help keep scrolling while you record.</p><ol><li>In VoicePrompter, open <strong>Settings</strong>, then <strong>Voice scrolling</strong>.</li><li>If you record with another camera app, tap <strong>Configure Picture in Picture</strong>, then <strong>Enable accessibility</strong>.<br>If you record inside VoicePrompter, tap <strong>Configure Video recording</strong>, then <strong>Start recording test</strong>. If scrolling stops, choose <strong>I need help</strong>, then <strong>Enable accessibility</strong>.</li><li>Read the explanation and tap <strong>Agree and open settings</strong>. In Android's <strong>Accessibility</strong> settings, enable <strong>VoicePrompter PiP Voice Control</strong>.</li><li>Return to VoicePrompter and make a short test recording. Check that the text follows your voice and the saved video has clear sound.</li></ol><p>The service uses your microphone during prompting sessions you start. It cannot read your screen or tap other apps, and you can turn it off in Android settings anytime.</p><p><strong>Android 13 and newer:</strong> you can use built-in speech or a downloaded speech pack. <strong>Android 10-12:</strong> voice scrolling with accessibility also needs a downloaded speech pack; choose <strong>Choose speech pack</strong> when prompted. This accessibility option is unavailable on Android 8 or 9.</p><p>Some phones still limit microphone sharing. If it still stops, use <strong>Constant</strong> in the floating window's mode menu, or <strong>Switch to Constant scrolling</strong> during setup. It scrolls without using the microphone.</p>",
     "searchPhrases": ["voice scrolling doesn't work when recording", "voice scrolling stops when I record", "camera stops voice scrolling", "can't record and scroll at the same time"],
     "keywords": "samsung pixel microphone sharing simultaneous camera freeze accessibility",
+    "videoUrl": null
+  },
+  {
+    "id": "android-audio-combining",
+    "question": "Why does my Android video need combining after recording, or save with delayed audio?",
+    "category": "Recording",
+    "platforms": [
+      "android"
+    ],
+    "answer": "<p>On many Android phones, the camera and voice scrolling can’t use the microphone at the same time. So in Video mode, VoicePrompter records the sound separately and combines it with the video after you stop recording. On long recordings this step can take a while, and on some phones it can fail or leave the sound slightly out of sync.</p><p>You can skip combining completely by enabling accessibility:</p><ol><li>In VoicePrompter, open <strong>Settings</strong>, then <strong>Voice scrolling</strong>.</li><li>Tap <strong>Configure Picture in Picture</strong>, then <strong>Enable accessibility</strong>.</li><li>In Android’s <strong>Accessibility</strong> settings, enable <strong>VoicePrompter PiP Voice Control</strong>.</li><li>Back in <strong>Voice scrolling</strong>, make sure <strong>Record audio directly when voice control is enabled</strong> is checked under Video recording.</li></ol><p>Sound and video are then recorded together, so your video is ready right after you stop recording. Make a short test recording to check that scrolling and sound both work.</p><p><strong>If a save failed:</strong> your recording is not lost. Close and reopen VoicePrompter, then open <strong>Settings → Recording Storage</strong> and tap <strong>Save to Gallery</strong> to try again, or <strong>Export original</strong>. Unfinished recordings are kept for 30 days.</p><p>Accessibility needs Android 10 or newer. On Android 10-12, voice scrolling with accessibility also needs a downloaded speech pack.</p>",
+    "searchPhrases": ["could not combine audio and video", "video save failed", "audio out of sync on android", "saving takes long after recording", "audio delay in my video"],
+    "keywords": "combine combining merge mux audio video sync delay lag save failed recording storage accessibility direct audio pixel samsung",
     "videoUrl": null
   },
   {
