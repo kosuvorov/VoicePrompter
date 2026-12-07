@@ -17,8 +17,7 @@
  */
 (function () {
     var TRACKERS = [
-        // Old server. Listed first because the session recorder on /app/
-        // reports there and reads its session from window.umami.getSession().
+        // Old server.
         'https://reactive-analytics.up.railway.app/script.js',
         // Our own server (renamed script and endpoint, so ad blockers miss it).
         'https://stats.konsu.dev/p.js'
