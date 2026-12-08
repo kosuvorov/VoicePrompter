@@ -2801,7 +2801,7 @@
             animateTo(0, 23000, 1800);
 
             // Fetch real data and continue from wherever we are
-            fetch('https://umami-proxy.kosuvorov.workers.dev/')
+            fetch('https://stats-proxy.kosuvorov.workers.dev/')
                 .then(r => r.json())
                 .then(data => {
                     let real = data.allTime && data.allTime.visitors;
