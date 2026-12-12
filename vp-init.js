@@ -3,22 +3,18 @@
  *
  * Usage: <script defer src="/vp-init.js" data-website-id="..."></script>
  *
- * While we move from the old Umami server to our own, every page reports to
- * both. Each tracker sends its own pageviews and data-umami-event clicks, but
- * only the first one to load can own window.umami, so custom events from
- * umami.track() would reach just one server. This file loads both trackers,
- * keeps a handle to each, and makes window.umami send to all of them.
+ * Loads every tracker in TRACKERS (today only our own server, stats.konsu.dev),
+ * keeps a handle to each, and makes window.umami send to all of them. Only the
+ * first tracker to load could own window.umami, so without this a second server
+ * would miss custom events from umami.track(). Keep the list form: it makes a
+ * future move to another server a one-line change.
  *
  * Named vp-init.js on purpose: ad blockers (EasyPrivacy, AdGuard) block any
  * file called umami.js, so keep the words umami, analytics and stats out of
  * this file's name.
- *
- * To finish the move, delete the old server from TRACKERS.
  */
 (function () {
     var TRACKERS = [
-        // Old server.
-        'https://reactive-analytics.up.railway.app/script.js',
         // Our own server (renamed script and endpoint, so ad blockers miss it).
         'https://stats.konsu.dev/p.js'
     ];
