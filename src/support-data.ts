@@ -251,9 +251,9 @@ export const articles: SupportArticle[] = [
     "platforms": [
       "android"
     ],
-    "answer": "<ol><li>Make sure Google Play uses the <strong>same Google account that made the purchase</strong> on both devices.</li><li>In Android Settings, open <strong>Apps → Google Play Store → Storage &amp; cache → Clear cache</strong>. If needed, do the same for Google Play services.</li><li>Choose <strong>Clear cache only</strong>, not Clear storage or Clear data.</li><li>Restart the device, open the Play Store, then return to VoicePrompter and tap <strong>Restore Purchases</strong>.</li></ol><p>Google Play sometimes takes time to recognize a purchase on another device. If it still does not appear, email me your Google receipt or order number and the models of both devices.</p>",
+    "answer": "<ol><li>Make sure Google Play uses the <strong>same Google account that made the purchase</strong> on both devices.</li><li><strong>More than one Google account on your device?</strong> VoicePrompter may be linked to the account it was first installed from. Copy any scripts you want to keep, uninstall VoicePrompter, switch the Play Store to the account that made the purchase, then install it again and tap <strong>Restore Purchases</strong>.</li><li>In Android Settings, open <strong>Apps → Google Play Store → Storage &amp; cache → Clear cache</strong>. If needed, do the same for Google Play services.</li><li>Choose <strong>Clear cache only</strong>, not Clear storage or Clear data.</li><li>Restart the device, open the Play Store, then return to VoicePrompter and tap <strong>Restore Purchases</strong>.</li></ol><p>Google Play sometimes takes time to recognize a purchase on another device. If it still does not appear, email me your Google receipt or order number and the models of both devices.</p>",
     "searchPhrases": ["unable to restore purchase", "paid but still says free", "can't get pro on my other device", "asking me to pay again"],
-    "keywords": "restore purchases pro free paid tablet sync license google account",
+    "keywords": "restore purchases pro free paid tablet sync license google account multiple accounts wrong account reinstall",
     "videoUrl": null
   },
   {
